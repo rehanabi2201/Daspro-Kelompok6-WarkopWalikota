@@ -52,16 +52,6 @@ File `laporan_warkop_walikota.txt` dibuat otomatis di folder kerja saat program 
 4. `naela_hitung_diskon_biaya` menghitung diskon khusus, potongan voucher, pajak, dan total bayar.
 5. `zhayyan_laporan_harian` mencetak struk, menyimpan transaksi ke file laporan, dan menampilkan rekap saat **TUTUP KASIR**.
 
-## Panduan Presentasi
-
-Langkah penjelasan kode per anggota, skenario demo, dan rencana live-edit silang tersedia di [PANDUAN_PRESENTASI_DAN_PENJELASAN_KODE.md](PANDUAN_PRESENTASI_DAN_PENJELASAN_KODE.md).
-
-Naskah bicara lengkap per anggota untuk video presentasi tersedia di [NASKAH_PRESENTASI_TIAP_ANGGOTA.md](NASKAH_PRESENTASI_TIAP_ANGGOTA.md).
-
-## Langkah Pengerjaan
-
-Urutan pengerjaan lengkap dari persiapan sampai pengumpulan (uji program, GitHub, video, LMS) tersedia di [LANGKAH_PENGERJAAN_DARI_AWAL_SAMPAI_AKHIR.md](LANGKAH_PENGERJAAN_DARI_AWAL_SAMPAI_AKHIR.md).
-
 ## Catatan Kepatuhan Sintaks
 
 Program hanya menggunakan konsep dasar Python: variabel, tipe data primitif, list paralel, string slicing/indexing dan method dasar, `if-elif-else`, `while`/`for`, fungsi (`def`), serta `open()`. Tidak menggunakan `import`, dictionary (`{}`), set, list comprehension, `lambda`, `try-except`, maupun OOP (`class`). Setiap fungsi utama diawali nama panggilan anggota pembuatnya dan dilengkapi komentar identitas pembuat.
