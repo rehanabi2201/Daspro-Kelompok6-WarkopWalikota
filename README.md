@@ -1,0 +1,67 @@
+# Daspro-Kelompok6-WarkopWalikota
+
+Tugas Akhir Mata Kuliah Dasar Pemrograman — Sistem Kasir berbasis terminal (Command Line Interface) untuk **Warkop Walikota**, dibuat dengan Python murni tanpa library eksternal.
+
+## Anggota Kelompok dan Pembagian Tugas
+
+| Peran | Nama | NIM | Fungsi Utama | Tanggung Jawab |
+|---|---|---|---|---|
+| Anggota 1 | Hilmi Fauzi | 266250069 | `hilmi_proses_pesanan` | Menu & Validasi Stok: menampilkan menu, mengulang input kode menu dan jumlah porsi, memeriksa stok pada list paralel, menolak pesanan yang melebihi stok, serta mengurangi stok secara real-time saat pesanan dikonfirmasi. |
+| Anggota 2 | Naela | 266250074 | `naela_hitung_diskon_biaya` | Diskon & Biaya Varian: menghitung diskon khusus dan pajak/biaya tambahan sesuai aturan Kelompok 6. |
+| Anggota 3 (Ketua) | Rehan Abiginiung | 246250065 | `rehan_cek_voucher` | Validasi String Voucher: memeriksa syarat manipulasi string kode voucher dan mengembalikan `True`/`False`. |
+| Anggota 4 | Zhayyan Algusghairil | 266250082 | `zhayyan_laporan_harian` | Struk & File I/O Laporan: mencetak struk, menyimpan riwayat transaksi ke `laporan_warkop_walikota.txt`, dan membaca ulang laporan untuk menampilkan Total Pendapatan Harian saat **TUTUP KASIR**. |
+
+## Aturan Bisnis Kelompok 6
+
+1. **Diskon Khusus:** potongan **Rp 5.000 untuk setiap kelipatan subtotal Rp 35.000**.
+   - Contoh: subtotal Rp 35.000 → diskon Rp 5.000; subtotal Rp 70.000 → diskon Rp 10.000.
+2. **Voucher Promo:** panjang kode tepat **8 karakter**; karakter pada **indeks ke-3 dan indeks ke-4** wajib berupa **angka ganjil** (1, 3, 5, 7, 9).
+   - Indeks mengikuti Python (dimulai dari 0), sehingga yang diperiksa adalah karakter ke-4 dan ke-5.
+   - Voucher valid memberikan potongan **Rp 5.000**.
+   - Contoh valid: `ABC13XYZ` (indeks 3 = `1`, indeks 4 = `3`).
+   - Contoh tidak valid: `ABC12XYZ` (indeks 4 = `2`, bilangan genap), `AB13XYZW` (indeks 4 = `X`).
+3. **Pajak Restoran:** **8%** dari subtotal setelah diskon khusus dan potongan voucher. Jika pesanan memuat **Es Teh Tarik**, pajak mendapat diskon 50% sehingga menjadi **4%**.
+4. **Biaya Tambahan:** tidak ada biaya layanan tambahan untuk Kelompok 6.
+
+## Cara Menjalankan Program
+
+1. Pastikan **Python 3** sudah terpasang (program tidak membutuhkan library eksternal).
+2. Buka terminal dan masuk ke folder repositori ini.
+3. Jalankan perintah berikut:
+
+   ```bash
+   python TugasAkhir_Kelompok6_WarkopWalikota.py
+   ```
+
+4. Pilih **[1] Layani Pelanggan** untuk melayani pelanggan:
+   - Masukkan nama pelanggan.
+   - Pilih kode menu (1–4), lalu masukkan jumlah porsi.
+   - Ulangi hingga selesai, lalu ketik `0` untuk mengakhiri pemilihan menu.
+   - Konfirmasi pesanan dengan `y` (ya) atau `t` (tidak). Stok baru dikurangi setelah pesanan dikonfirmasi.
+   - Masukkan kode voucher (kosongkan jika tidak memakai voucher).
+   - Program menampilkan rincian perhitungan dan struk transaksi, lalu menyimpannya ke `laporan_warkop_walikota.txt`.
+5. Pilih **[2] TUTUP KASIR** untuk mengakhiri shift. Program membaca ulang `laporan_warkop_walikota.txt` dan menampilkan **Total Pendapatan Harian**.
+
+File `laporan_warkop_walikota.txt` dibuat otomatis di folder kerja saat program dijalankan. Riwayat transaksi ditambahkan (mode append), sehingga rekap saat tutup kasir mencakup seluruh transaksi yang tersimpan. Hapus file tersebut jika ingin memulai rekap hari baru.
+
+## Alur Program
+
+1. Program utama menampilkan menu utama dan melayani antrean pelanggan secara berulang dalam satu shift.
+2. `hilmi_proses_pesanan` mengatur input pesanan, validasi stok, konfirmasi, dan pengurangan stok.
+3. `rehan_cek_voucher` memvalidasi kode voucher (mengembalikan `True`/`False`).
+4. `naela_hitung_diskon_biaya` menghitung diskon khusus, potongan voucher, pajak, dan total bayar.
+5. `zhayyan_laporan_harian` mencetak struk, menyimpan transaksi ke file laporan, dan menampilkan rekap saat **TUTUP KASIR**.
+
+## Panduan Presentasi
+
+Langkah penjelasan kode per anggota, skenario demo, dan rencana live-edit silang tersedia di [PANDUAN_PRESENTASI_DAN_PENJELASAN_KODE.md](PANDUAN_PRESENTASI_DAN_PENJELASAN_KODE.md).
+
+Naskah bicara lengkap per anggota untuk video presentasi tersedia di [NASKAH_PRESENTASI_TIAP_ANGGOTA.md](NASKAH_PRESENTASI_TIAP_ANGGOTA.md).
+
+## Langkah Pengerjaan
+
+Urutan pengerjaan lengkap dari persiapan sampai pengumpulan (uji program, GitHub, video, LMS) tersedia di [LANGKAH_PENGERJAAN_DARI_AWAL_SAMPAI_AKHIR.md](LANGKAH_PENGERJAAN_DARI_AWAL_SAMPAI_AKHIR.md).
+
+## Catatan Kepatuhan Sintaks
+
+Program hanya menggunakan konsep dasar Python: variabel, tipe data primitif, list paralel, string slicing/indexing dan method dasar, `if-elif-else`, `while`/`for`, fungsi (`def`), serta `open()`. Tidak menggunakan `import`, dictionary (`{}`), set, list comprehension, `lambda`, `try-except`, maupun OOP (`class`). Setiap fungsi utama diawali nama panggilan anggota pembuatnya dan dilengkapi komentar identitas pembuat.
