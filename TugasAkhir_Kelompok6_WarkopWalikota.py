@@ -179,8 +179,10 @@ def naela_hitung_diskon_biaya(naela_subtotal, naela_kode_pesanan, naela_jumlah_p
 def rehan_cek_voucher(rehan_kode_voucher):
     # Bersihkan spasi di awal dan akhir kode voucher
     rehan_kode = rehan_kode_voucher.strip()
+    # Panjang kode voucher yang diminta aturan Kelompok 6
+    rehan_panjang_voucher = 8
     # Panjang kode voucher wajib tepat 8 karakter
-    if len(rehan_kode) != 8:
+    if len(rehan_kode) != rehan_panjang_voucher:
         return False
     # Ambil karakter indeks ke-3 dan ke-4 (indeks Python mulai dari 0,
     # jadi ini karakter ke-4 dan ke-5 jika dihitung dari 1)
