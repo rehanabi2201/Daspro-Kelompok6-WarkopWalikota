@@ -177,13 +177,19 @@ def naela_hitung_diskon_biaya(naela_subtotal, naela_kode_pesanan, naela_jumlah_p
 #           Mengembalikan nilai boolean True jika valid atau False jika tidak.
 # ==============================================================================
 def rehan_cek_voucher(rehan_kode_voucher):
+    # Bersihkan spasi di awal dan akhir kode voucher
     rehan_kode = rehan_kode_voucher.strip()
+    # Panjang kode voucher wajib tepat 8 karakter
     if len(rehan_kode) != 8:
         return False
+    # Ambil karakter indeks ke-3 dan ke-4 (indeks Python mulai dari 0,
+    # jadi ini karakter ke-4 dan ke-5 jika dihitung dari 1)
     rehan_karakter_indeks_3 = rehan_kode[3]
     rehan_karakter_indeks_4 = rehan_kode[4]
+    # Kedua karakter wajib angka ganjil (1, 3, 5, 7, 9)
     if rehan_karakter_indeks_3 in "13579" and rehan_karakter_indeks_4 in "13579":
         return True
+    # Ada karakter yang bukan angka ganjil, voucher tidak valid
     return False
 
 
