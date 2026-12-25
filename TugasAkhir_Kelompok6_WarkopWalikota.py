@@ -231,32 +231,35 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
         for zhayyan_i in range(len(zhayyan_baris)):
             print(zhayyan_baris[zhayyan_i])
 
-        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
-        for zhayyan_i in range(len(zhayyan_baris)):
-            zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
-        zhayyan_file.write("\n")
-        zhayyan_file.close()
+        with open("laporan_warkop_walikota.txt", "a") as zhayyan_file:
+            for zhayyan_i in range(len(zhayyan_baris)):
+                zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
+            zhayyan_file.write("\n")
         print("Struk telah disimpan ke file laporan_warkop_walikota.txt")
-
     elif zhayyan_opsi == "rekap":
-        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
-        zhayyan_file.close()
-        zhayyan_file = open("laporan_warkop_walikota.txt", "r")
-        zhayyan_semua_baris = zhayyan_file.readlines()
-        zhayyan_file.close()
+        try:
+            with open("laporan_warkop_walikota.txt", "r") as zhayyan_file:
+                zhayyan_semua_baris = zhayyan_file.readlines()
+        except FileNotFoundError:
+            zhayyan_semua_baris = []
+
+        zhayyan_jumlah_transaksi = 0
+        
 
         zhayyan_jumlah_transaksi = 0
         zhayyan_total_pendapatan = 0
-        for zhayyan_i in range(len(zhayyan_semua_baris)):
-            zhayyan_baris = zhayyan_semua_baris[zhayyan_i].strip()
+        for zhayyan_baris in zhayyan_semua_baris:
+            zhayyan_baris = zhayyan_baris.strip()
             if zhayyan_baris.startswith("TOTAL BAYAR"):
                 zhayyan_pecahan = zhayyan_baris.split("Rp")
                 zhayyan_angka_teks = zhayyan_pecahan[1].strip().replace(".", "")
-                zhayyan_total_pendapatan = zhayyan_total_pendapatan + int(zhayyan_angka_teks)
-                zhayyan_jumlah_transaksi = zhayyan_jumlah_transaksi + 1
+                zhayyan_total_pendapatan += int(zhayyan_angka_teks)
+                zhayyan_jumlah_transaksi += 1
 
         print("")
         print("================ REKAP LAPORAN HARIAN ================")
+        if zhayyan_jumlah_transaksi == 0:
+            print("belum ada transaksi yang tercatat2")
         print("Jumlah transaksi        : " + str(zhayyan_jumlah_transaksi))
         print("Total Pendapatan Harian : Rp " + format(zhayyan_total_pendapatan, ",d").replace(",", "."))
         print("======================================================")
