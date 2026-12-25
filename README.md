@@ -60,6 +60,19 @@ Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan 1 Kopi Susu Gula
 | `ABC12XYZ` | Tidak valid (indeks 4 = `2`, bilangan genap) | Rp 16.200 |
 | *(kosong)* | Tidak memakai voucher | Rp 16.200 |
 
+## Skenario Pengujian Diskon dan Pajak
+
+Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan 2 Kopi Susu Gula Aren dan 1 Es Teh Tarik:
+
+| Komponen | Nilai |
+|---|---|
+| Subtotal (2 x Rp 15.000 + 1 x Rp 12.000) | Rp 42.000 |
+| Diskon khusus (1 kelipatan Rp 35.000) | Rp 5.000 |
+| Potongan voucher (tanpa voucher) | Rp 0 |
+| Dasar pengenaan pajak | Rp 37.000 |
+| Pajak restoran 4% (ada Es Teh Tarik) | Rp 1.480 |
+| TOTAL BAYAR | Rp 38.480 |
+
 ## Alur Program
 
 1. Program utama menampilkan menu utama dan melayani antrean pelanggan secara berulang dalam satu shift.
