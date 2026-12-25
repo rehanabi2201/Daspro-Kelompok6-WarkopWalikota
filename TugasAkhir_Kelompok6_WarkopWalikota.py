@@ -239,11 +239,15 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
         print("Struk telah disimpan ke file laporan_warkop_walikota.txt")
 
     elif zhayyan_opsi == "rekap":
-        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
-        zhayyan_file.close()
-        zhayyan_file = open("laporan_warkop_walikota.txt", "r")
-        zhayyan_semua_baris = zhayyan_file.readlines()
-        zhayyan_file.close()
+        try:
+            zhayyan_file = open("laporan_warkop_walikota.txt", "r")
+            zhayyan_semua_baris = zhayyan_file.readlines()
+            zhayyan_file.close()
+        except FileNotFoundError:
+            zhayyan_semua_baris = []
+
+        zhayyan_jumlah_transaksi = 0
+        
 
         zhayyan_jumlah_transaksi = 0
         zhayyan_total_pendapatan = 0
