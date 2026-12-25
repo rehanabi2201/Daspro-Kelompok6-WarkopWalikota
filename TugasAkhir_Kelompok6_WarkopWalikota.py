@@ -257,6 +257,8 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
 
         print("")
         print("================ REKAP LAPORAN HARIAN ================")
+        if zhayyan_jumlah_transaksi == 0:
+            print("belum ada transaksi yang tercatat2")
         print("Jumlah transaksi        : " + str(zhayyan_jumlah_transaksi))
         print("Total Pendapatan Harian : Rp " + format(zhayyan_total_pendapatan, ",d").replace(",", "."))
         print("======================================================")
