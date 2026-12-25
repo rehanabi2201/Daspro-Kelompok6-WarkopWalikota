@@ -127,8 +127,10 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
 # ==============================================================================
 def naela_hitung_diskon_biaya(naela_subtotal, naela_kode_pesanan, naela_jumlah_pesanan, naela_voucher_valid):
     # Hitung diskon khusus: Rp 5.000 untuk setiap kelipatan subtotal Rp 35.000
-    naela_kelipatan = naela_subtotal // 35000
-    naela_diskon_khusus = naela_kelipatan * 5000
+    naela_ambang_diskon = 35000
+    naela_diskon_per_kelipatan = 5000
+    naela_kelipatan = naela_subtotal // naela_ambang_diskon
+    naela_diskon_khusus = naela_kelipatan * naela_diskon_per_kelipatan
 
     # Potongan voucher Rp 5.000 diberikan hanya jika voucher valid
     if naela_voucher_valid:
