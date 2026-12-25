@@ -231,13 +231,11 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
         for zhayyan_i in range(len(zhayyan_baris)):
             print(zhayyan_baris[zhayyan_i])
 
-        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
-        for zhayyan_i in range(len(zhayyan_baris)):
-            zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
-        zhayyan_file.write("\n")
-        zhayyan_file.close()
+        with open("laporan_warkop_walikota.txt", "a") as zhayyan_file:
+            for zhayyan_i in range(len(zhayyan_baris)):
+                zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
+            zhayyan_file.write("\n")
         print("Struk telah disimpan ke file laporan_warkop_walikota.txt")
-
     elif zhayyan_opsi == "rekap":
         try:
             zhayyan_file = open("laporan_warkop_walikota.txt", "r")
