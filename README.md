@@ -50,6 +50,16 @@ Tugas Akhir Mata Kuliah Dasar Pemrograman — Sistem Kasir berbasis terminal (Co
 
 File `laporan_warkop_walikota.txt` dibuat otomatis di folder kerja saat program dijalankan. Riwayat transaksi ditambahkan (mode append), sehingga rekap saat tutup kasir mencakup seluruh transaksi yang tersimpan. Hapus file tersebut jika ingin memulai rekap hari baru.
 
+## Skenario Pengujian Voucher
+
+Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan 1 Kopi Susu Gula Aren (Rp 15.000):
+
+| Kode voucher | Hasil validasi | Total bayar |
+|---|---|---|
+| `ABC13XYZ` | Valid (indeks 3 = `1`, indeks 4 = `3`, keduanya ganjil) | Rp 10.800 |
+| `ABC12XYZ` | Tidak valid (indeks 4 = `2`, bilangan genap) | Rp 16.200 |
+| *(kosong)* | Tidak memakai voucher | Rp 16.200 |
+
 ## Alur Program
 
 1. Program utama menampilkan menu utama dan melayani antrean pelanggan secara berulang dalam satu shift.
