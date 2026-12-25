@@ -143,11 +143,13 @@ def naela_hitung_diskon_biaya(naela_subtotal, naela_kode_pesanan, naela_jumlah_p
     if naela_setelah_diskon < 0:
         naela_setelah_diskon = 0
 
+    # Cek apakah pesanan mengandung Es Teh Tarik (kode menu 2)
     naela_ada_es_teh_tarik = False
     for naela_i in range(len(naela_kode_pesanan)):
         if naela_kode_pesanan[naela_i] == 2 and naela_jumlah_pesanan[naela_i] > 0:
             naela_ada_es_teh_tarik = True
 
+    # Pajak 8% mendapat diskon 50% menjadi 4% jika pesanan memuat Es Teh Tarik
     if naela_ada_es_teh_tarik:
         naela_persen_pajak = 4
         naela_label_pajak = "Pajak restoran 4% (diskon pajak 50% karena memesan Es Teh Tarik)"
