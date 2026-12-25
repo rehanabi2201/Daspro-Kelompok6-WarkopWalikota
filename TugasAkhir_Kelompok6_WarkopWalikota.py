@@ -70,11 +70,12 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
                         print("Jumlah porsi harus lebih dari 0.")
                     else:
                         hilmi_jumlah = int(hilmi_input_jumlah)
-                        # Hitung porsi menu yang sama yang sudah masuk pesanan (stok kumulatif)
+                        # Jumlahkan porsi menu yang sama dari pesanan sebelumnya (stok kumulatif)
                         hilmi_sudah_dipesan = 0
                         for hilmi_j in range(len(hilmi_kode_pesanan)):
                             if hilmi_kode_pesanan[hilmi_j] == hilmi_pilihan:
                                 hilmi_sudah_dipesan = hilmi_sudah_dipesan + hilmi_jumlah_pesanan[hilmi_j]
+                        # Sisa stok yang masih bisa dipesan = stok saat ini - porsi yang sudah dipesan
                         hilmi_sisa_stok = hilmi_stok[hilmi_posisi] - hilmi_sudah_dipesan
                         if hilmi_jumlah > hilmi_sisa_stok:
                             print("Stok tidak cukup! Sisa stok " + hilmi_nama[hilmi_posisi] + " yang dapat dipesan: " + str(hilmi_sisa_stok) + " porsi.")
@@ -109,6 +110,7 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
         if hilmi_konfirmasi != "y" and hilmi_konfirmasi != "t":
             print("Input tidak valid! Ketik y untuk ya atau t untuk tidak.")
 
+    # Stok baru dikurangi setelah konfirmasi y (real-time); jika t stok tidak berubah
     if hilmi_konfirmasi == "y":
         for hilmi_i in range(len(hilmi_kode_pesanan)):
             hilmi_posisi_stok = hilmi_kode_pesanan[hilmi_i] - 1
