@@ -35,6 +35,7 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
     hilmi_harga_pesanan = []
     hilmi_selesai = False
 
+    # Ulangi tampil menu dan input kode menu sampai kasir mengetik 0
     while not hilmi_selesai:
         print("")
         print("---------------- DAFTAR MENU WARKOP WALIKOTA ----------------")
@@ -68,6 +69,7 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
                         print("Jumlah porsi harus lebih dari 0.")
                     else:
                         hilmi_jumlah = int(hilmi_input_jumlah)
+                        # Hitung porsi menu yang sama yang sudah masuk pesanan (stok kumulatif)
                         hilmi_sudah_dipesan = 0
                         for hilmi_j in range(len(hilmi_kode_pesanan)):
                             if hilmi_kode_pesanan[hilmi_j] == hilmi_pilihan:
@@ -99,6 +101,7 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
         hilmi_teks_item = format(hilmi_subtotal_item, ",d").replace(",", ".")
         print(hilmi_nama_pesanan[hilmi_i] + " - " + str(hilmi_jumlah_pesanan[hilmi_i]) + " porsi x Rp " + hilmi_teks_harga + " = Rp " + hilmi_teks_item)
 
+    # Minta konfirmasi kasir; pesanan diproses hanya jika mengetik y
     hilmi_konfirmasi = ""
     while hilmi_konfirmasi != "y" and hilmi_konfirmasi != "t":
         hilmi_konfirmasi = input("Konfirmasi pesanan? (y/t): ").strip().lower()
