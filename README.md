@@ -65,7 +65,7 @@ Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan 1 Kopi Susu Gula
 1. Program utama menampilkan menu utama dan melayani antrean pelanggan secara berulang dalam satu shift.
 2. `hilmi_proses_pesanan` mengatur input pesanan, validasi stok, konfirmasi, dan pengurangan stok.
 3. `rehan_cek_voucher` memvalidasi kode voucher (mengembalikan `True`/`False`).
-4. `naela_hitung_diskon_biaya` menghitung diskon khusus, potongan voucher, pajak, dan total bayar.
+4. `naela_hitung_diskon_biaya` menghitung diskon khusus Rp 5.000 untuk setiap kelipatan subtotal Rp 35.000, potongan voucher Rp 5.000 jika voucher valid, dasar pengenaan pajak setelah potongan, pajak restoran 8% (menjadi 4% jika pesanan memuat Es Teh Tarik), dan total bayar.
 5. `zhayyan_laporan_harian` mencetak struk, menyimpan transaksi ke file laporan, dan menampilkan rekap saat **TUTUP KASIR**.
 
 ## Catatan Kepatuhan Sintaks
