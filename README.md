@@ -73,6 +73,17 @@ Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan 2 Kopi Susu Gula
 | Pajak restoran 4% (ada Es Teh Tarik) | Rp 1.480 |
 | TOTAL BAYAR | Rp 38.480 |
 
+## Skenario Pengujian Stok
+
+Hapus `laporan_warkop_walikota.txt` sebelum menguji, lalu pesan **Pisang Epe Cokelat Keju** (Rp 18.000, stok awal 5 porsi):
+
+| Tahap | Hasil yang diharapkan |
+|---|---|
+| Pelanggan pertama meminta 6 porsi | Ditolak: `Stok tidak cukup! Sisa stok Pisang Epe Cokelat Keju yang dapat dipesan: 5 porsi.` |
+| Pelanggan pertama meminta 5 porsi lalu konfirmasi `y` | Diterima; stok Pisang Epe Cokelat Keju menjadi **STOK HABIS** |
+| Pelanggan kedua memilih menu yang sama | `Maaf, stok Pisang Epe Cokelat Keju sudah habis.` |
+| TUTUP KASIR setelah transaksi pertama | Diskon khusus Rp 10.000, pajak 8% Rp 6.400, **TOTAL BAYAR Rp 86.400**, **Total Pendapatan Harian Rp 86.400** |
+
 ## Alur Program
 
 1. Program utama menampilkan menu utama dan melayani antrean pelanggan secara berulang dalam satu shift.
