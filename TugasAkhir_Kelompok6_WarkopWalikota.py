@@ -34,12 +34,13 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
     hilmi_jumlah_pesanan = []
     hilmi_harga_pesanan = []
     hilmi_selesai = False
+    hilmi_jumlah_menu = len(hilmi_kode)
 
     # Ulangi tampil menu dan input kode menu sampai kasir mengetik 0
     while not hilmi_selesai:
         print("")
         print("---------------- DAFTAR MENU WARKOP WALIKOTA ----------------")
-        for hilmi_i in range(len(hilmi_kode)):
+        for hilmi_i in range(hilmi_jumlah_menu):
             if hilmi_stok[hilmi_i] > 0:
                 hilmi_info_stok = "sisa stok " + str(hilmi_stok[hilmi_i]) + " porsi"
             else:
@@ -55,7 +56,7 @@ def hilmi_proses_pesanan(hilmi_kode, hilmi_nama, hilmi_kategori, hilmi_harga, hi
             print("Input tidak valid! Kode menu harus berupa angka.")
         else:
             hilmi_pilihan = int(hilmi_input_kode)
-            if hilmi_pilihan < 1 or hilmi_pilihan > len(hilmi_kode):
+            if hilmi_pilihan < 1 or hilmi_pilihan > hilmi_jumlah_menu:
                 print("Kode menu tidak ditemukan!")
             else:
                 hilmi_posisi = hilmi_pilihan - 1
