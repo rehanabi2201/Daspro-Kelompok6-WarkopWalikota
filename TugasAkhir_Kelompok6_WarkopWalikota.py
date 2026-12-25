@@ -231,20 +231,18 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
         for zhayyan_i in range(len(zhayyan_baris)):
             print(zhayyan_baris[zhayyan_i])
 
-        with open("laporan_warkop_walikota.txt", "a") as zhayyan_file:
-            for zhayyan_i in range(len(zhayyan_baris)):
-                zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
-            zhayyan_file.write("\n")
+        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
+        for zhayyan_i in range(len(zhayyan_baris)):
+            zhayyan_file.write(zhayyan_baris[zhayyan_i] + "\n")
+        zhayyan_file.write("\n")
+        zhayyan_file.close()
         print("Struk telah disimpan ke file laporan_warkop_walikota.txt")
     elif zhayyan_opsi == "rekap":
-        try:
-            with open("laporan_warkop_walikota.txt", "r") as zhayyan_file:
-                zhayyan_semua_baris = zhayyan_file.readlines()
-        except FileNotFoundError:
-            zhayyan_semua_baris = []
-
-        zhayyan_jumlah_transaksi = 0
-        
+        zhayyan_file = open("laporan_warkop_walikota.txt", "a")
+        zhayyan_file.close()
+        zhayyan_file = open("laporan_warkop_walikota.txt", "r")
+        zhayyan_semua_baris = zhayyan_file.readlines()
+        zhayyan_file.close()
 
         zhayyan_jumlah_transaksi = 0
         zhayyan_total_pendapatan = 0
@@ -259,7 +257,7 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
         print("")
         print("================ REKAP LAPORAN HARIAN ================")
         if zhayyan_jumlah_transaksi == 0:
-            print("belum ada transaksi yang tercatat2")
+            print("Belum ada transaksi yang tercatat.")
         print("Jumlah transaksi        : " + str(zhayyan_jumlah_transaksi))
         print("Total Pendapatan Harian : Rp " + format(zhayyan_total_pendapatan, ",d").replace(",", "."))
         print("======================================================")
