@@ -248,13 +248,13 @@ def zhayyan_laporan_harian(zhayyan_opsi, zhayyan_nama_pelanggan, zhayyan_kode_pe
 
         zhayyan_jumlah_transaksi = 0
         zhayyan_total_pendapatan = 0
-        for zhayyan_i in range(len(zhayyan_semua_baris)):
-            zhayyan_baris = zhayyan_semua_baris[zhayyan_i].strip()
+        for zhayyan_baris in zhayyan_semua_baris:
+            zhayyan_baris = zhayyan_baris.strip()
             if zhayyan_baris.startswith("TOTAL BAYAR"):
                 zhayyan_pecahan = zhayyan_baris.split("Rp")
                 zhayyan_angka_teks = zhayyan_pecahan[1].strip().replace(".", "")
-                zhayyan_total_pendapatan = zhayyan_total_pendapatan + int(zhayyan_angka_teks)
-                zhayyan_jumlah_transaksi = zhayyan_jumlah_transaksi + 1
+                zhayyan_total_pendapatan += int(zhayyan_angka_teks)
+                zhayyan_jumlah_transaksi += 1
 
         print("")
         print("================ REKAP LAPORAN HARIAN ================")
