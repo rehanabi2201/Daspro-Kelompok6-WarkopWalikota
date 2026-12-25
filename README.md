@@ -23,6 +23,12 @@ Tugas Akhir Mata Kuliah Dasar Pemrograman — Sistem Kasir berbasis terminal (Co
 3. **Pajak Restoran:** **8%** dari subtotal setelah diskon khusus dan potongan voucher. Jika pesanan memuat **Es Teh Tarik**, pajak mendapat diskon 50% sehingga menjadi **4%**.
 4. **Biaya Tambahan:** tidak ada biaya layanan tambahan untuk Kelompok 6.
 
+## Struktur Repositori
+
+- `TugasAkhir_Kelompok6_WarkopWalikota.py` — file kode utama program kasir.
+- `README.md` — dokumentasi singkat proyek.
+- `laporan_warkop_walikota.txt` — file laporan transaksi yang dibuat otomatis saat program dijalankan; tidak disimpan di repositori.
+
 ## Cara Menjalankan Program
 
 1. Pastikan **Python 3** sudah terpasang (program tidak membutuhkan library eksternal).
