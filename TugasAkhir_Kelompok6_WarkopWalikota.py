@@ -271,6 +271,7 @@ print("==================================================")
 print("     SISTEM KASIR WARKOP WALIKOTA - KELOMPOK 6")
 print("==================================================")
 
+# Loop menu utama: melayani pelanggan berulang atau menutup kasir
 while True:
     print("")
     print("================ MENU UTAMA ================")
@@ -283,6 +284,7 @@ while True:
         if nama_pelanggan == "":
             nama_pelanggan = "Pelanggan"
 
+        # Fungsi Hilmi mengembalikan 4 list pesanan: kode, nama, jumlah, harga
         hasil_pesanan = hilmi_proses_pesanan(kode_menu, nama_menu, kategori_menu, harga_menu, stok_menu)
         kode_pesanan = hasil_pesanan[0]
         nama_pesanan = hasil_pesanan[1]
@@ -299,16 +301,19 @@ while True:
             print("")
             print("Masukkan kode voucher promo (kosongkan jika tidak memakai voucher).")
             kode_voucher = input("Kode voucher: ").strip()
+            # Voucher kosong dianggap tidak memakai voucher
             if kode_voucher == "":
                 voucher_valid = False
                 print("Tidak menggunakan voucher.")
             else:
+                # Fungsi Rehan mengembalikan True atau False
                 voucher_valid = rehan_cek_voucher(kode_voucher)
                 if voucher_valid:
                     print("Voucher VALID! Mendapatkan potongan Rp 5.000.")
                 else:
                     print("Voucher TIDAK VALID! Tidak mendapatkan potongan.")
 
+            # Fungsi Naela mengembalikan list: diskon, potongan voucher, pajak, total
             hasil_hitung = naela_hitung_diskon_biaya(subtotal, kode_pesanan, jumlah_pesanan, voucher_valid)
             diskon_khusus = hasil_hitung[0]
             potongan_voucher = hasil_hitung[1]
