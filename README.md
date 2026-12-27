@@ -2,6 +2,10 @@
 
 Tugas Akhir Mata Kuliah Dasar Pemrograman — Sistem Kasir berbasis terminal (Command Line Interface) untuk **Warkop Walikota**, dibuat dengan Python murni tanpa library eksternal.
 
+## Video Presentasi
+
+Video presentasi Tugas Akhir **Warkop Walikota — Kelompok 6**: [Tonton di YouTube](https://youtu.be/8eAXC7SAFww)
+
 ## Anggota Kelompok dan Pembagian Tugas
 
 | Peran | Nama | NIM | Fungsi Utama | Tanggung Jawab |
