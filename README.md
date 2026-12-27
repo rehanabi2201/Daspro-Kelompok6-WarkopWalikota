@@ -4,7 +4,10 @@ Tugas Akhir Mata Kuliah Dasar Pemrograman — Sistem Kasir berbasis terminal (Co
 
 ## Video Presentasi
 
-Video presentasi Tugas Akhir **Warkop Walikota — Kelompok 6**: [Tonton di YouTube](https://youtu.be/8eAXC7SAFww)
+Video presentasi Tugas Akhir **Warkop Walikota — Kelompok 6**:
+
+- [Tonton di YouTube](https://youtu.be/8eAXC7SAFww)
+- [Berkas PDF video presentasi](Video%20presentasi%20Kelompok%206.pdf) — berisi tautan video yang sama, untuk pengumpulan LMS.
 
 ## Anggota Kelompok dan Pembagian Tugas
 
